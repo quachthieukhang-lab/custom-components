@@ -41,7 +41,8 @@ const docs: ComponentDocs = {
       name: 'bands',
       type: 'ThresholdBand[]',
       isRequired: true,
-      description: 'Các mức { label, from, color }, xếp from tăng dần và không trùng label.',
+      description:
+        'Các mức { label, from, color }, với color là giá trị màu CSS. Xếp from tăng dần và không trùng label.',
     },
     {
       name: 'aria-label',
@@ -52,8 +53,8 @@ const docs: ComponentDocs = {
     { name: 'max', type: 'number', defaultValue: '100', description: 'Giá trị lớn nhất của thang đo.' },
     {
       name: '...others',
-      type: 'BoxProps',
-      description: 'Các prop kiểu dáng của Mantine Box (w, maw, mt…) và thuộc tính của thẻ div.',
+      type: "ComponentProps<'div'>",
+      description: 'Thuộc tính của thẻ div, như className, style, id.',
     },
   ],
   useWhen: [
@@ -61,8 +62,8 @@ const docs: ComponentDocs = {
     'Các ngưỡng cố định và có tên, như Thấp, Trung bình, Cao.',
   ],
   avoidWhen: [
-    'Thể hiện tiến độ đang chạy: dùng Progress của Mantine.',
-    'Cho người dùng chọn giá trị: dùng Slider của Mantine.',
+    'Thể hiện tiến độ đang chạy: dùng component Progress.',
+    'Cho người dùng chọn giá trị: dùng component Slider.',
     'Khung hẹp dưới 200px hoặc có quá nhiều mức: nhãn sẽ xuống dòng, nên chỉ hiện tên mức.',
   ],
   accessibility: [

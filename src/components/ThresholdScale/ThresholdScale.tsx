@@ -1,5 +1,4 @@
 import type { ComponentPropsWithoutRef } from 'react';
-import { Box, type BoxProps } from '@mantine/core';
 import {
   clamp,
   findActiveRange,
@@ -11,9 +10,9 @@ import {
 } from './bandRanges';
 import classes from './ThresholdScale.module.css';
 
-type DivProps = Omit<ComponentPropsWithoutRef<'div'>, keyof BoxProps | 'children' | 'role' | 'color'>;
+type DivProps = Omit<ComponentPropsWithoutRef<'div'>, 'children' | 'role'>;
 
-export interface ThresholdScaleProps extends BoxProps, DivProps {
+export interface ThresholdScaleProps extends DivProps {
   /** Giá trị hiện tại; `null` (hoặc NaN) khi chưa có hoặc không được chấm điểm */
   value: number | null;
   /** Các mức, xếp tăng dần theo `from` */
@@ -37,11 +36,11 @@ export function ThresholdScale({
 
   if (value === null || Number.isNaN(value)) {
     return (
-      <Box {...others} className={rootClassName} role="img" aria-label={`${name}: chưa có giá trị`}>
+      <div {...others} className={rootClassName} role="img" aria-label={`${name}: chưa có giá trị`}>
         {ranges.map((range) => (
           <Band key={range.label} range={range} />
         ))}
-      </Box>
+      </div>
     );
   }
 
@@ -50,7 +49,7 @@ export function ThresholdScale({
   const activeRange = findActiveRange(ranges, current);
 
   return (
-    <Box
+    <div
       {...others}
       className={rootClassName}
       role="meter"
@@ -63,7 +62,7 @@ export function ThresholdScale({
       {ranges.map((range) => (
         <Band key={range.label} range={range} value={range === activeRange ? current : undefined} />
       ))}
-    </Box>
+    </div>
   );
 }
 
@@ -82,11 +81,11 @@ function Band({ range, value }: BandProps) {
       style={{ flexGrow: range.to - range.from }}
       data-active={isActive || undefined}
     >
-      <Box className={classes.track} bg={isActive ? range.color : undefined}>
+      <div className={classes.track} style={{ backgroundColor: isActive ? range.color : undefined }}>
         {isActive && (
           <span className={classes.marker} style={{ left: `${getPositionInRange(range, value)}%` }} />
         )}
-      </Box>
+      </div>
       <div className={classes.label}>
         <div>{range.label}</div>
         <div>{range.thresholdText}</div>

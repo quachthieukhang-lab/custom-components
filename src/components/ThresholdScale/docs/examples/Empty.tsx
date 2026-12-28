@@ -6,7 +6,7 @@ export default function Empty() {
       aria-label="Độ tin cậy tổng thể"
       value={null}
       bands={CONFIDENCE_BANDS}
-      maw={320}
+      style={{ maxWidth: 320 }}
     />
   );
 }

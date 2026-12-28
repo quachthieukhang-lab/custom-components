@@ -1,8 +1,8 @@
 # Custom Components
 
-Nơi viết và xem thử các React component tự làm (React + TypeScript + Mantine). Dùng nội bộ F88, không publish.
+Môi trường phát triển và lập tài liệu cho các React component tùy biến, sử dụng React và TypeScript, không phụ thuộc thư viện UI. Dự án phục vụ mục đích nội bộ, không phát hành dưới dạng npm package.
 
-## Chạy
+## Bắt đầu
 
 ```bash
 pnpm install
@@ -15,24 +15,26 @@ pnpm dev
 pnpm new StatusBadge
 ```
 
-Lệnh này tạo `src/components/StatusBadge/` kèm khung docs. Trang docs tự hiện trong danh sách bên trái, không cần đăng ký.
+Lệnh trên khởi tạo `src/components/StatusBadge/` kèm cấu trúc tài liệu. Trang tài liệu tự động xuất hiện trong thanh điều hướng, không cần đăng ký thủ công.
 
 ```
 StatusBadge/
-├─ index.ts                 export những gì bên ngoài được dùng
-├─ StatusBadge.tsx          component
-├─ StatusBadge.module.css   kiểu dáng
-└─ docs/                    trang docs, chỉ dùng trong project này
-   ├─ index.tsx             mô tả, bảng props, hướng dẫn dùng
-   └─ examples/Basic.tsx    ví dụ chạy được, code trên trang lấy thẳng từ file này
+├─ index.ts                 public API của component
+├─ StatusBadge.tsx          lớp hiển thị
+├─ StatusBadge.module.css   định kiểu
+└─ docs/                    tài liệu, chỉ sử dụng trong dự án này
+   ├─ index.tsx             mô tả, bảng props và hướng dẫn sử dụng
+   └─ examples/Basic.tsx    ví dụ minh họa, đồng thời là mã nguồn hiển thị trên trang
 ```
 
-Component có sẵn từ nơi khác: chép vào `src/components/`, rồi thêm thư mục `docs/` theo mẫu của `ThresholdScale`.
+Đối với component có sẵn, sao chép thư mục vào `src/components/` và bổ sung `docs/` theo mẫu của `ThresholdScale`.
 
-## Mang sang dự án khác
+## Tích hợp vào dự án khác
 
-Chép thư mục component, bỏ `docs/`. Dự án nhận cần có `@mantine/core` nếu component có import Mantine.
+Sao chép thư mục component, loại bỏ `docs/`. Dự án tích hợp chỉ cần React và công cụ build hỗ trợ CSS Modules (Vite, Next.js); có thể sử dụng cùng Mantine, Ant Design, Tailwind hoặc không dùng thư viện UI.
 
-## Kiểm tra trước khi commit
+## Kiểm tra chất lượng
 
-`pnpm check` chạy kiểm tra kiểu, ESLint và định dạng. `pnpm format` tự sửa định dạng.
+Chạy `pnpm check` trước khi commit để kiểm tra kiểu dữ liệu, lint và định dạng. Dùng `pnpm format` để tự động chuẩn hóa định dạng.
+
+Quy ước phát triển được trình bày trong [AGENTS.md](./AGENTS.md).

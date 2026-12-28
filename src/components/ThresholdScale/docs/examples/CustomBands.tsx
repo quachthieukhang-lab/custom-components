@@ -14,7 +14,7 @@ export default function CustomBands() {
       aria-label="Kết quả"
       value={75}
       bands={PASS_BANDS}
-      maw={320}
+      style={{ maxWidth: 320 }}
     />
   );
 }

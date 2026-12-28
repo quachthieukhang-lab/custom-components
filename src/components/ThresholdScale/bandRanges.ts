@@ -1,12 +1,10 @@
-import type { MantineColor } from '@mantine/core';
-
 export interface ThresholdBand {
   /** Tên mức, ví dụ "Cao" */
   label: string;
   /** Ngưỡng bắt đầu, tính cả giá trị này */
   from: number;
-  /** Màu khi mức đang được chọn: key trong theme hoặc giá trị CSS */
-  color: MantineColor;
+  /** Màu khi mức đang được chọn, nhận mọi giá trị màu CSS */
+  color: string;
 }
 
 /** Mức đã biết điểm kết thúc và chữ mô tả ngưỡng, sẵn sàng để hiển thị */

@@ -10,5 +10,22 @@ export default tseslint.config(
   tseslint.configs.recommended,
   reactHooks.configs.flat.recommended,
   { files: ['scripts/**'], languageOptions: { globals: globals.node } },
+  {
+    // Component chỉ phụ thuộc React để tích hợp được vào mọi dự án
+    files: ['src/components/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['@mantine/*', 'antd', 'antd/*', '@ant-design/*', '@mui/*'],
+              message: 'Component không được phụ thuộc thư viện UI. Dùng thẻ HTML và CSS Modules.',
+            },
+          ],
+        },
+      ],
+    },
+  },
   prettier,
 );
