@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef } from 'react';
+import type { ComponentPropsWithoutRef, CSSProperties } from 'react';
 import {
   clamp,
   findActiveRange,
@@ -19,6 +19,8 @@ export interface ThresholdScaleProps extends DivProps {
   bands: readonly ThresholdBand[];
   /** Giá trị lớn nhất của thang đo */
   max?: number;
+  /** Hiện số % phía trên vạch */
+  showValue?: boolean;
   /** Tên thang đo cho trình đọc màn hình */
   'aria-label': string;
 }
@@ -27,6 +29,7 @@ export function ThresholdScale({
   value,
   bands,
   max = 100,
+  showValue = true,
   className,
   'aria-label': name,
   ...others
@@ -36,7 +39,13 @@ export function ThresholdScale({
 
   if (value === null || Number.isNaN(value)) {
     return (
-      <div {...others} className={rootClassName} role="img" aria-label={`${name}: chưa có giá trị`}>
+      <div
+        {...others}
+        className={rootClassName}
+        data-show-value={showValue || undefined}
+        role="img"
+        aria-label={`${name}: chưa có giá trị`}
+      >
         {ranges.map((range) => (
           <Band key={range.label} range={range} />
         ))}
@@ -52,6 +61,7 @@ export function ThresholdScale({
     <div
       {...others}
       className={rootClassName}
+      data-show-value={showValue || undefined}
       role="meter"
       aria-label={name}
       aria-valuemin={min}
@@ -60,7 +70,12 @@ export function ThresholdScale({
       aria-valuetext={`${formatPercent(current)}, mức ${activeRange?.label}`}
     >
       {ranges.map((range) => (
-        <Band key={range.label} range={range} value={range === activeRange ? current : undefined} />
+        <Band
+          key={range.label}
+          range={range}
+          value={range === activeRange ? current : undefined}
+          showValue={showValue}
+        />
       ))}
     </div>
   );
@@ -70,9 +85,10 @@ interface BandProps {
   range: BandRange;
   /** Chỉ truyền cho mức đang được chọn */
   value?: number;
+  showValue?: boolean;
 }
 
-function Band({ range, value }: BandProps) {
+function Band({ range, value, showValue }: BandProps) {
   const isActive = value !== undefined;
 
   return (
@@ -83,13 +99,34 @@ function Band({ range, value }: BandProps) {
     >
       <div className={classes.track} style={{ backgroundColor: isActive ? range.color : undefined }}>
         {isActive && (
-          <span className={classes.marker} style={{ left: `${getPositionInRange(range, value)}%` }} />
+          <Marker
+            position={getPositionInRange(range, value)}
+            text={showValue ? formatPercent(value) : undefined}
+          />
         )}
       </div>
       <div className={classes.label}>
         <div>{range.label}</div>
         <div>{range.thresholdText}</div>
       </div>
+    </div>
+  );
+}
+
+interface MarkerProps {
+  /** Vị trí trong đoạn, tính theo % */
+  position: number;
+  /** Bỏ trống khi không hiện số */
+  text?: string;
+}
+
+function Marker({ position, text }: MarkerProps) {
+  const style = { '--position': `${position}%`, '--value-length': text?.length } as CSSProperties;
+
+  return (
+    <div style={style}>
+      {text && <span className={classes.value}>{text}</span>}
+      <span className={classes.marker} />
     </div>
   );
 }

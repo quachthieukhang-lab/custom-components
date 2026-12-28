@@ -31,7 +31,7 @@ src/
 │  └─ docs/
 │     ├─ index.tsx               nội dung tài liệu, theo kiểu ComponentDocs
 │     └─ examples/*.tsx          ví dụ minh họa có thể thực thi
-├─ docs/                         khung trang tài liệu: điều hướng, bảng props, khối mã nguồn
+├─ docs/                         khung trang tài liệu: điều hướng, bảng props, khối mã nguồn, nút tải mã nguồn
 ├─ highlight.ts                  cấu hình tô màu cú pháp
 ├─ theme.ts                      Mantine theme, thang màu Green-F88
 └─ main.tsx                      điểm khởi tạo ứng dụng
@@ -58,6 +58,7 @@ scripts/new-component.mjs        mã nguồn của lệnh `pnpm new`
 ### Giao diện và trợ năng
 
 - Màu sắc, khoảng cách, bo góc và kiểu chữ tuân theo design token, kèm chú thích tên token. Trường hợp chưa có token phù hợp, cần nêu rõ để thống nhất, không tự định nghĩa giá trị mới.
+- Màu đọc qua CSS variable riêng của component kèm giá trị dự phòng, dạng `var(--ten-component-vai-tro, #hex)`. Dự án tích hợp tự nối biến này với màu của mình; component không gọi trực tiếp biến của dự án hoặc thư viện UI.
 - Khoảng cách là bội số của 4 hoặc 8. Hạn chế dùng đường kẻ để phân nhóm nội dung.
 - Đáp ứng đầy đủ các trạng thái áp dụng được (default, hover, focus, disabled, loading, error) và các trường hợp biên (dữ liệu rỗng, nội dung dài, không gian hẹp).
 - Tuân thủ WCAG AA: độ tương phản của văn bản thường tối thiểu 4.5:1, không dùng màu sắc làm tín hiệu duy nhất, khai báo đúng role và thuộc tính ARIA.
@@ -71,9 +72,9 @@ scripts/new-component.mjs        mã nguồn của lệnh `pnpm new`
 
 ## Danh mục component
 
-| Component        | Mục đích                                                                   | Ghi chú                                                               |
-| ---------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `ThresholdScale` | Thang đo phân mức theo ngưỡng, thể hiện mức và vị trí của giá trị hiện tại | Số lượng mức tùy biến qua `bands`; `value={null}` khi chưa có dữ liệu |
+| Component        | Mục đích                                                                                 | Ghi chú                                                               |
+| ---------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `ThresholdScale` | Thang đo chia đoạn cho chỉ số phần trăm, thể hiện số, vị trí và mức của giá trị hiện tại | Số lượng mức tùy biến qua `bands`; `value={null}` khi chưa có dữ liệu |
 
 Bổ sung danh mục này khi thêm component mới.
 

@@ -1,14 +1,22 @@
-/* Nối các biến này với token của dự án. Tên token Figma ghi bên cạnh. */
+/*
+ * Đổi màu: khai báo --threshold-scale-* ở :root hoặc thẻ cha của dự án, không sửa file này.
+ * Chưa khai báo thì dùng mã hex dự phòng. Màu của mức nằm ở confidenceBands.ts.
+ */
 .root {
-  --scale-track: #e5e7eb; /* Color/Background/Neutral-200 */
-  --scale-marker: #030712; /* Color/Background/Neutral-950 */
-  --scale-surface: #ffffff; /* Color/Background/Surface */
-  --scale-text: #4a5565; /* Color/Text/Neutral-600 */
-  --scale-text-active: #030712; /* Color/Text/Default-Text */
+  --scale-track: var(--threshold-scale-track, #e5e7eb); /* Color/Background/Neutral-200 */
+  --scale-marker: var(--threshold-scale-marker, #030712); /* Color/Background/Neutral-950 */
+  --scale-surface: var(--threshold-scale-surface, #ffffff); /* Color/Background/Surface */
+  --scale-text: var(--threshold-scale-text, #4a5565); /* Color/Text/Neutral-600 */
+  --scale-text-active: var(--threshold-scale-text-active, #030712); /* Color/Text/Default-Text */
 
   display: flex;
   gap: 0.25rem; /* space-1 */
   width: 100%;
+}
+
+/* Chỗ cho số phía trên vạch; giữ cả khi chưa có giá trị để không nhảy bố cục. */
+.root[data-show-value] {
+  padding-top: 1.5rem; /* space-6 */
 }
 
 .band {
@@ -29,12 +37,41 @@
 .marker {
   position: absolute;
   top: 50%;
+  left: var(--position);
   width: 0.25rem;
   height: 1rem;
   border-radius: 9999px;
   background-color: var(--scale-marker);
   box-shadow: 0 0 0 2px var(--scale-surface);
   transform: translate(-50%, -50%);
+}
+
+/* Body/Size XSmall/Body-Semibold-12 */
+.value {
+  --half-width: calc(var(--value-length) * 0.5ch + 0.25ch); /* ước lượng theo số ký tự, bù cho dấu % */
+
+  position: absolute;
+  bottom: calc(100% + 0.5rem); /* space-2 */
+  left: var(--position);
+  color: var(--scale-text-active);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* Số nằm giữa vạch, chỉ dịch vào trong khi sắp tràn hai đầu thang đo. */
+.band:first-child .value {
+  left: max(var(--position), var(--half-width));
+}
+
+.band:last-child .value {
+  left: min(var(--position), 100% - var(--half-width));
+}
+
+.band:only-child .value {
+  left: clamp(var(--half-width), var(--position), 100% - var(--half-width));
 }
 
 /* Body/Size XSmall/Body-Regular-12 */

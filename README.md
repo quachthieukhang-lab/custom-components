@@ -31,7 +31,7 @@ StatusBadge/
 
 ## Tích hợp vào dự án khác
 
-Sao chép thư mục component, loại bỏ `docs/`. Dự án tích hợp chỉ cần React và công cụ build hỗ trợ CSS Modules (Vite, Next.js); có thể sử dụng cùng Mantine, Ant Design, Tailwind hoặc không dùng thư viện UI.
+Bấm **Tải mã nguồn** trên trang tài liệu của component để nhận file zip, giải nén vào thư mục component của dự án. File zip không gồm `docs/`; có thể sao chép thủ công thư mục component và loại bỏ `docs/`. Dự án tích hợp chỉ cần React và công cụ build hỗ trợ CSS Modules (Vite, Next.js); có thể sử dụng cùng Mantine, Ant Design, Tailwind hoặc không dùng thư viện UI.
 
 ## Kiểm tra chất lượng
 

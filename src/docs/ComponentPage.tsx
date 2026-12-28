@@ -1,7 +1,8 @@
 import { use } from 'react';
-import { List, SimpleGrid, Stack, TableOfContents, Text, Title } from '@mantine/core';
+import { Group, List, SimpleGrid, Stack, TableOfContents, Text, Title } from '@mantine/core';
 import { CodeBlock } from './CodeBlock';
 import classes from './docs.module.css';
+import { DownloadButton } from './DownloadButton';
 import { ExampleCard } from './ExampleCard';
 import { PropsTable } from './PropsTable';
 import type { RegistryEntry } from './registry';
@@ -14,9 +15,12 @@ export function ComponentPage({ entry }: { entry: RegistryEntry }) {
     <div className={classes.page}>
       <Stack component="article" gap={40} className={classes.article}>
         <Stack component="header" gap={16}>
-          <Title order={1} fz={32} lh="40px">
-            {entry.name}
-          </Title>
+          <Group justify="space-between" align="flex-start" gap={16}>
+            <Title order={1} fz={32} lh="40px">
+              {entry.name}
+            </Title>
+            <DownloadButton key={entry.name} name={entry.name} />
+          </Group>
           <Text>{docs.description}</Text>
           <CodeBlock code={docs.importCode} />
         </Stack>
