@@ -1,0 +1,6 @@
+{
+  "singleQuote": true,
+  "printWidth": 110,
+  "endOfLine": "auto",
+  "overrides": [{ "files": "src/components/*/docs/examples/*", "options": { "printWidth": 80 } }]
+}

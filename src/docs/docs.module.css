@@ -1,0 +1,84 @@
+/* Màu lấy từ F88 DS - OLD / Backup, tên token ghi bên cạnh. */
+.main {
+  background-color: #f3f4f6; /* nền trang */
+  color: #030712; /* Color/Text/Default-Text */
+}
+
+.navItem {
+  border-radius: 8px;
+}
+
+.navLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.page {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+}
+
+.article {
+  flex: 1;
+  min-width: 0;
+  max-width: 800px;
+}
+
+.toc {
+  position: sticky;
+  top: 88px; /* header 56 + khoảng cách 32 */
+  align-self: flex-start;
+  flex-shrink: 0;
+  width: 192px;
+}
+
+@media (max-width: 1200px) {
+  .toc {
+    display: none;
+  }
+}
+
+.sectionTitle {
+  scroll-margin-top: 80px; /* không bị header che khi bấm mục lục */
+}
+
+.card {
+  min-width: 0;
+  padding: 24px;
+  border-radius: 12px; /* Border/Radius/modal-xl-12 */
+  background-color: #ffffff; /* Color/Background/Surface */
+}
+
+.preview {
+  padding: 32px 0;
+}
+
+.muted {
+  color: #4a5565; /* Color/Text/Neutral-600 */
+}
+
+.tableHead {
+  background-color: #f3f4f6;
+}
+
+.noWrap {
+  white-space: nowrap;
+}
+
+.required {
+  color: #e7000b; /* Danger/600 */
+}
+
+.code {
+  background-color: #f9fafb; /* xám nhạt để tách khối code khỏi card */
+}
+
+/* Ảnh hưởng của highlight.js/styles/github.css: tự đặt nền trắng cho code */
+.code :global(.hljs) {
+  background-color: transparent;
+}
+
+.article > header .code {
+  background-color: #ffffff;
+}

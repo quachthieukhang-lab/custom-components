@@ -1,0 +1,53 @@
+/* Nối các biến này với token của dự án. Tên token Figma ghi bên cạnh. */
+.root {
+  --scale-track: #e5e7eb; /* Color/Background/Neutral-200 */
+  --scale-marker: #030712; /* Color/Background/Neutral-950 */
+  --scale-surface: #ffffff; /* Color/Background/Surface */
+  --scale-text: #4a5565; /* Color/Text/Neutral-600 */
+  --scale-text-active: #030712; /* Color/Text/Default-Text */
+
+  display: flex;
+  gap: 0.25rem; /* space-1 */
+  width: 100%;
+}
+
+.band {
+  display: flex;
+  flex-direction: column;
+  flex-basis: 0;
+  gap: 0.5rem; /* space-2 */
+  min-width: 0;
+}
+
+.track {
+  position: relative; /* mốc cho marker */
+  height: 0.5rem;
+  border-radius: 9999px; /* Border/Radius/full-9999 */
+  background-color: var(--scale-track);
+}
+
+.marker {
+  position: absolute;
+  top: 50%;
+  width: 0.25rem;
+  height: 1rem;
+  border-radius: 9999px;
+  background-color: var(--scale-marker);
+  box-shadow: 0 0 0 2px var(--scale-surface);
+  transform: translate(-50%, -50%);
+}
+
+/* Body/Size XSmall/Body-Regular-12 */
+.label {
+  color: var(--scale-text);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1rem;
+  overflow-wrap: break-word;
+}
+
+/* Body/Size XSmall/Body-Semibold-12 */
+.band[data-active] .label {
+  color: var(--scale-text-active);
+  font-weight: 600;
+}
