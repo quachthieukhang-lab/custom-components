@@ -32,7 +32,8 @@ const EMPTY_OPERATORS: RuleOperator[] = [
   { value: 'not-empty', label: 'Không trống', valueCount: 0 },
 ];
 
-const DEFAULT_OPERATORS: Record<RuleValueType | 'options', RuleOperator[]> = {
+/** Mã trong `value` là phần được lưu vào dữ liệu, đổi mã sẽ làm hỏng điều kiện đã lưu */
+export const DEFAULT_OPERATORS: Record<RuleValueType | 'options', RuleOperator[]> = {
   options: [{ value: 'is', label: 'Là' }, { value: 'is-not', label: 'Không là' }, ...EMPTY_OPERATORS],
   text: [
     { value: 'is', label: 'Là' },

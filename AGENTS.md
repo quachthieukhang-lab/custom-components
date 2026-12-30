@@ -5,7 +5,7 @@ Môi trường phát triển và lập tài liệu cho các React component tùy
 ## Công nghệ
 
 - React 19, TypeScript (strict mode), Vite 8, CSS Modules
-- Mantine 9.4.1, chỉ sử dụng cho trang tài liệu; component không phụ thuộc thư viện UI
+- Mantine 9.4.1 và Ant Design 6, chỉ sử dụng cho trang tài liệu; component không phụ thuộc thư viện UI
 - pnpm, ESLint, Prettier
 - Path alias: `@/` tương ứng với `src/`
 
@@ -66,17 +66,19 @@ scripts/new-component.mjs        mã nguồn của lệnh `pnpm new`
 ## Quy ước tài liệu
 
 - Mỗi ví dụ là một tệp trong `docs/examples/`, được import hai lần: bản thông thường để thực thi và bản `?raw` để hiển thị mã nguồn. Không sao chép mã nguồn vào chuỗi ký tự.
+- Ví dụ tích hợp với thư viện UI đặt tên `With<TênThưViện>.tsx`; chỉ các tệp này được import thư viện UI. Ant Design và dayjs được cài đặt riêng cho mục đích này.
 - Cung cấp đầy đủ các trường `description`, `importCode`, `examples`, `props`, `useWhen`, `avoidWhen` và `accessibility`.
+- Component nhận hoặc trả dữ liệu có cấu trúc thì bổ sung trường `data`: mẫu dữ liệu, ý nghĩa các trường và bảng mã. Sinh từ mã nguồn khi có thể.
 - Cập nhật tài liệu đồng thời với mọi thay đổi về props.
 - Nội dung viết bằng tiếng Việt, súc tích, tập trung vào mục đích sử dụng.
 
 ## Danh mục component
 
-| Component        | Mục đích                                                                                 | Ghi chú                                                                         |
-| ---------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `ThresholdScale` | Thang đo chia đoạn cho chỉ số phần trăm, thể hiện số, vị trí và mức của giá trị hiện tại | Số lượng mức tùy biến qua `bands`; `value={null}` khi chưa có dữ liệu           |
-| `LightBulb`      | Bóng đèn minh họa, sáng lên khi hover                                                    | Sáng theo nút/liên kết chứa nó; truyền `isOn` để tự điều khiển                  |
-| `RuleBuilder`    | Dựng cây điều kiện lọc bằng AND/OR, lồng nhóm trong nhóm                                 | Màu nhóm theo AND/OR; dữ liệu là JSON thuần, khai báo thuộc tính qua `subjects` |
+| Component        | Mục đích                                                                                 | Ghi chú                                                                                                            |
+| ---------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `ThresholdScale` | Thang đo chia đoạn cho chỉ số phần trăm, thể hiện số, vị trí và mức của giá trị hiện tại | Số lượng mức tùy biến qua `bands`; `value={null}` khi chưa có dữ liệu                                              |
+| `LightBulb`      | Bóng đèn minh họa, sáng lên khi hover                                                    | Sáng theo nút/liên kết chứa nó; truyền `isOn` để tự điều khiển                                                     |
+| `RuleBuilder`    | Dựng cây điều kiện lọc bằng AND/OR, lồng nhóm trong nhóm                                 | Màu nhóm theo AND/OR; dữ liệu là JSON thuần; thay ô bằng thư viện của dự án qua `renderSelect`, `renderValueInput` |
 
 Bổ sung danh mục này khi thêm component mới.
 

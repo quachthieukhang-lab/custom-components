@@ -1,6 +1,7 @@
 import { use } from 'react';
 import { Group, List, SimpleGrid, Stack, TableOfContents, Text, Title } from '@mantine/core';
 import { CodeBlock } from './CodeBlock';
+import { DataSection } from './DataSection';
 import classes from './docs.module.css';
 import { DownloadButton } from './DownloadButton';
 import { ExampleCard } from './ExampleCard';
@@ -34,6 +35,14 @@ export function ComponentPage({ entry }: { entry: RegistryEntry }) {
         <Section id="props" title="Props">
           <PropsTable props={docs.props} />
         </Section>
+
+        {docs.data && (
+          <Section id="du-lieu" title="Dữ liệu vào và ra">
+            {docs.data.map((data) => (
+              <DataSection key={data.title} data={data} />
+            ))}
+          </Section>
+        )}
 
         <Section id="cach-dung" title="Khi nào dùng">
           <SimpleGrid cols={{ base: 1, sm: 2 }} spacing={16}>

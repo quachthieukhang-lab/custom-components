@@ -1,73 +1,90 @@
-import type { AriaAttributes } from 'react';
 import classes from './RuleBuilder.module.css';
+import { useRuleBuilder, type RuleValueInputRenderProps } from './ruleBuilderContext';
 import type { RuleAttribute } from './ruleFields';
 import { RuleSelect } from './RuleSelect';
 import type { RuleCondition } from './ruleTree';
 
-interface RuleValueInputProps extends Pick<AriaAttributes, 'aria-invalid' | 'aria-describedby'> {
-  id: string;
-  label: string;
-  condition: RuleCondition;
+interface RuleValueInputProps extends Pick<
+  RuleValueInputRenderProps,
+  'condition' | 'id' | 'label' | 'isDisabled' | 'isInvalid' | 'errorId'
+> {
   attribute: RuleAttribute | undefined;
   isRange: boolean;
-  disabled: boolean;
   onChange: (condition: RuleCondition) => void;
 }
 
-export function RuleValueInput({
-  id,
-  label,
-  condition,
-  attribute,
-  isRange,
-  disabled,
-  onChange,
-  ...aria
-}: RuleValueInputProps) {
+export function RuleValueInput({ attribute, isRange, onChange, ...control }: RuleValueInputProps) {
+  const { renderValueInput } = useRuleBuilder();
+  const { condition, id, label } = control;
+  const onValueChange = (value: string) => onChange({ ...condition, value });
+
   if (attribute?.options && !isRange) {
     return (
       <RuleSelect
-        {...aria}
-        id={id}
+        {...control}
+        field="value"
         value={condition.value}
         options={attribute.options}
-        disabled={disabled}
-        onChange={(value) => onChange({ ...condition, value })}
+        onChange={onValueChange}
       />
     );
   }
 
-  const inputProps = {
-    ...aria,
+  const from: RuleValueInputRenderProps = {
+    ...control,
     type: attribute?.type ?? 'text',
-    step: attribute?.type === 'number' ? 'any' : undefined,
-    autoComplete: 'off',
-    disabled,
+    unit: attribute?.unit,
+    label: isRange ? `${label}, từ` : label,
+    placeholder: isRange ? 'Từ' : 'Nhập giá trị',
+    value: condition.value,
+    onChange: onValueChange,
   };
+  const to: RuleValueInputRenderProps = {
+    ...from,
+    id: `${id}-to`,
+    label: `${label}, đến`,
+    placeholder: 'Đến',
+    value: condition.valueTo ?? '',
+    onChange: (valueTo) => onChange({ ...condition, valueTo }),
+  };
+
+  const customFrom = renderValueInput?.(from);
+  if (customFrom) {
+    return (
+      <div className={classes.customValue}>
+        {customFrom}
+        {isRange && <span aria-hidden="true">–</span>}
+        {isRange && renderValueInput?.(to)}
+      </div>
+    );
+  }
 
   return (
     <div className={classes.valueBox}>
-      <input
-        {...inputProps}
-        id={id}
-        aria-label={isRange ? `${label}, từ` : undefined}
-        placeholder={isRange ? 'Từ' : 'Nhập giá trị'}
-        value={condition.value}
-        onChange={(event) => onChange({ ...condition, value: event.target.value })}
-      />
-      {isRange && (
-        <>
-          <span aria-hidden="true">–</span>
-          <input
-            {...inputProps}
-            aria-label={`${label}, đến`}
-            placeholder="Đến"
-            value={condition.valueTo ?? ''}
-            onChange={(event) => onChange({ ...condition, valueTo: event.target.value })}
-          />
-        </>
-      )}
-      {attribute?.unit && <span className={classes.unit}>{attribute.unit}</span>}
+      <DefaultInput {...from} />
+      {isRange && <span aria-hidden="true">–</span>}
+      {isRange && <DefaultInput {...to} />}
+      {from.unit && <span className={classes.unit}>{from.unit}</span>}
     </div>
+  );
+}
+
+function DefaultInput(props: RuleValueInputRenderProps) {
+  const { id, type, label, placeholder, value, isDisabled, isInvalid, errorId, onChange } = props;
+
+  return (
+    <input
+      id={id}
+      type={type}
+      step={type === 'number' ? 'any' : undefined}
+      autoComplete="off"
+      aria-label={label}
+      aria-invalid={isInvalid || undefined}
+      aria-describedby={errorId}
+      placeholder={placeholder}
+      disabled={isDisabled}
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
+    />
   );
 }

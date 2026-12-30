@@ -17,6 +17,15 @@ export interface DocsProp {
   isRequired?: boolean;
 }
 
+/** Một mục mô tả dữ liệu vào/ra, dùng một hoặc nhiều dạng nội dung */
+export interface DocsData {
+  title: string;
+  description?: string;
+  code?: string;
+  table?: { head: string[]; rows: string[][] };
+  items?: string[];
+}
+
 /** Kiểu dữ liệu mà `docs/index.tsx` của mỗi component phải export default. */
 export interface ComponentDocs {
   description: string;
@@ -24,6 +33,8 @@ export interface ComponentDocs {
   importCode: string;
   examples: DocsExample[];
   props: DocsProp[];
+  /** Cấu trúc dữ liệu vào/ra, chỉ cần khi component nhận hoặc trả dữ liệu phức tạp */
+  data?: DocsData[];
   /** Khi nào nên dùng */
   useWhen: string[];
   /** Khi nào không nên dùng */

@@ -3,6 +3,8 @@ import { AddButtons } from './AddButtons';
 import classes from './RuleBuilder.module.css';
 import {
   RuleBuilderContext,
+  type RenderRuleSelect,
+  type RenderRuleValueInput,
   type RuleBuilderContextValue,
   type RuleError,
   type RuleField,
@@ -41,6 +43,10 @@ export interface RuleBuilderProps extends Omit<
   isDisabled?: boolean;
   /** Đổi tên các cột */
   fieldLabels?: Partial<Record<RuleField, string>>;
+  /** Thay ô chọn bằng component của dự án, trả về `undefined` để dùng ô mặc định */
+  renderSelect?: RenderRuleSelect;
+  /** Thay ô nhập chữ, số, ngày. Toán tử hai giá trị gọi hàm này hai lần */
+  renderValueInput?: RenderRuleValueInput;
 }
 
 const FIELD_LABELS: Record<RuleField, string> = {
@@ -60,6 +66,8 @@ export function RuleBuilder({
   maxDepth = Infinity,
   isDisabled = false,
   fieldLabels,
+  renderSelect,
+  renderValueInput,
   className,
   ...others
 }: RuleBuilderProps) {
@@ -78,7 +86,9 @@ export function RuleBuilder({
   });
 
   function focusLater(id: string, part: 'handle' | 'field' | 'logic' | 'add') {
-    focusAfterChange.current = `[data-focus="${part}-${CSS.escape(id)}"]`;
+    const target = `[data-focus="${part}-${CSS.escape(id)}"]`;
+    // Ô chọn có thể do dự án tự vẽ, nên tìm phần tử focus được bên trong thay vì đòi gắn thuộc tính riêng
+    focusAfterChange.current = part === 'field' ? `${target} :is(select, input, button, [tabindex])` : target;
   }
 
   function expand(groupId: string) {
@@ -103,6 +113,8 @@ export function RuleBuilder({
   const context: RuleBuilderContextValue = {
     subjects,
     fieldLabels: { ...FIELD_LABELS, ...fieldLabels },
+    renderSelect,
+    renderValueInput,
     errors,
     isDisabled,
     maxDepth,

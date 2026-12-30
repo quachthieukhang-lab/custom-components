@@ -17,6 +17,8 @@
     "@mantine/code-highlight": "9.4.1",
     "@mantine/core": "9.4.1",
     "@mantine/hooks": "9.4.1",
+    "antd": "^6.7.5",
+    "dayjs": "^1.11.23",
     "fflate": "^0.8.4",
     "highlight.js": "^11.13.0",
     "react": "^19.3.1",

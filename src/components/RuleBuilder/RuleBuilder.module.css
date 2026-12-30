@@ -451,6 +451,18 @@
   opacity: 1;
 }
 
+/* Ô của dự án: component chỉ chia chỗ, viền và màu do thư viện quyết định */
+.customValue {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.customValue > :not(span[aria-hidden]) {
+  flex: 1;
+  min-width: 0;
+}
+
 .unit {
   color: var(--rule-icon);
   font-size: 0.75rem;

@@ -1,5 +1,12 @@
 export { RuleBuilder, type RuleBuilderProps } from './RuleBuilder';
-export type { RuleError, RuleField } from './ruleBuilderContext';
+export type {
+  RenderRuleSelect,
+  RenderRuleValueInput,
+  RuleError,
+  RuleField,
+  RuleSelectRenderProps,
+  RuleValueInputRenderProps,
+} from './ruleBuilderContext';
 export type { RuleAttribute, RuleOperator, RuleOption, RuleSubject, RuleValueType } from './ruleFields';
 export {
   createRuleCondition,

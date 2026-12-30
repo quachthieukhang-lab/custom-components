@@ -43,9 +43,11 @@ export function RuleConditionView({ condition, index }: RuleConditionViewProps) 
   function getControlProps(field: RuleField) {
     const isInvalid = error !== undefined && (error.field === field || error.field === undefined);
     return {
+      condition,
       id: `${baseId}-${field}`,
-      'aria-invalid': isInvalid || undefined,
-      'aria-describedby': isInvalid ? `${baseId}-error` : undefined,
+      label: fieldLabels[field],
+      isInvalid,
+      errorId: isInvalid ? `${baseId}-error` : undefined,
     };
   }
 
@@ -72,22 +74,27 @@ export function RuleConditionView({ condition, index }: RuleConditionViewProps) 
         )}
 
         <div className={classes.fields}>
-          <Field label={fieldLabels.subject} controlId={`${baseId}-subject`}>
+          <Field
+            label={fieldLabels.subject}
+            controlId={`${baseId}-subject`}
+            focusKey={`field-${condition.id}`}
+          >
             <RuleSelect
               {...getControlProps('subject')}
-              data-focus={`field-${condition.id}`}
+              field="subject"
               value={condition.subject}
               options={subjects}
-              disabled={isDisabled}
+              isDisabled={isDisabled}
               onChange={(value) => onConditionChange(changeSubject(condition, value))}
             />
           </Field>
           <Field label={fieldLabels.attribute} controlId={`${baseId}-attribute`}>
             <RuleSelect
               {...getControlProps('attribute')}
+              field="attribute"
               value={condition.attribute}
               options={attributes}
-              disabled={isDisabled || attributes.length === 0}
+              isDisabled={isDisabled || attributes.length === 0}
               onChange={(value) => {
                 const next = attributes.find((item) => item.value === value);
                 if (next) onConditionChange(changeAttribute(condition, next));
@@ -97,9 +104,10 @@ export function RuleConditionView({ condition, index }: RuleConditionViewProps) 
           <Field label={fieldLabels.operator} controlId={`${baseId}-operator`}>
             <RuleSelect
               {...getControlProps('operator')}
+              field="operator"
               value={condition.operator}
               options={operators}
-              disabled={isDisabled || operators.length === 0}
+              isDisabled={isDisabled || operators.length === 0}
               onChange={(value) => {
                 const next = operators.find((item) => item.value === value);
                 if (next) onConditionChange(changeOperator(condition, next));
@@ -110,11 +118,9 @@ export function RuleConditionView({ condition, index }: RuleConditionViewProps) 
             <Field label={fieldLabels.value} controlId={`${baseId}-value`}>
               <RuleValueInput
                 {...getControlProps('value')}
-                label={fieldLabels.value}
-                condition={condition}
                 attribute={attribute}
                 isRange={valueCount === 2}
-                disabled={isDisabled || !attribute}
+                isDisabled={isDisabled || !attribute}
                 onChange={onConditionChange}
               />
             </Field>
@@ -142,9 +148,17 @@ export function RuleConditionView({ condition, index }: RuleConditionViewProps) 
   );
 }
 
-function Field({ label, controlId, children }: { label: string; controlId: string; children: ReactNode }) {
+interface FieldProps {
+  label: string;
+  controlId: string;
+  /** Ô nhận focus khi vừa thêm điều kiện */
+  focusKey?: string;
+  children: ReactNode;
+}
+
+function Field({ label, controlId, focusKey, children }: FieldProps) {
   return (
-    <div className={classes.field}>
+    <div className={classes.field} data-focus={focusKey}>
       <label htmlFor={controlId}>{label}</label>
       {children}
     </div>

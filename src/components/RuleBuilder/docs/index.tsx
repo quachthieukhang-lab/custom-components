@@ -1,6 +1,11 @@
 import type { ComponentDocs } from '@/docs/types';
+import { dataFormat } from './dataFormat';
 import Basic from './examples/Basic';
 import basicCode from './examples/Basic.tsx?raw';
+import WithAntDesign from './examples/WithAntDesign';
+import withAntDesignCode from './examples/WithAntDesign.tsx?raw';
+import WithMantine from './examples/WithMantine';
+import withMantineCode from './examples/WithMantine.tsx?raw';
 import Validation from './examples/Validation';
 import validationCode from './examples/Validation.tsx?raw';
 import Customized from './examples/Customized';
@@ -21,6 +26,20 @@ const docs: ComponentDocs = {
         'Ô giá trị đổi theo thuộc tính: danh sách chọn, chữ, số có đơn vị, ngày hoặc khoảng. Kéo tay nắm bên trái để sắp xếp, có thể thả sang nhóm khác.',
       Component: Basic,
       code: basicCode,
+    },
+    {
+      title: 'Dùng ô của Ant Design',
+      description:
+        'Truyền một lần ở RuleBuilder, component tự gọi cho từng ô: renderSelect cho các ô chọn, renderValueInput cho ô nhập chữ, số, ngày. Dữ liệu trả ra vẫn là chuỗi như ô mặc định, nên ngày cần đổi về dạng YYYY-MM-DD.',
+      Component: WithAntDesign,
+      code: withAntDesignCode,
+    },
+    {
+      title: 'Dùng ô của Mantine',
+      description:
+        'Chỉ thay những ô cần thay: trả về undefined thì ô đó dùng bản mặc định. Ví dụ này thay ô chọn và ô số, giữ ô chữ.',
+      Component: WithMantine,
+      code: withMantineCode,
     },
     {
       title: 'Báo lỗi',
@@ -94,6 +113,18 @@ const docs: ComponentDocs = {
       description: 'Đổi tên cột subject, attribute, operator, value.',
     },
     {
+      name: 'renderSelect',
+      type: '(props: RuleSelectRenderProps) => ReactNode',
+      description:
+        'Thay mọi ô chọn bằng component của dự án. Được gọi cho từng ô, field cho biết đang vẽ ô nào. Nhận thêm condition, value, options, onChange, id, label, placeholder, isDisabled, isInvalid, errorId. Trả về undefined để dùng ô mặc định.',
+    },
+    {
+      name: 'renderValueInput',
+      type: '(props: RuleValueInputRenderProps) => ReactNode',
+      description:
+        'Thay mọi ô nhập giá trị. Được gọi cho từng ô, type cho biết kiểu dữ liệu (text, number, date). Nhận như renderSelect nhưng có type và unit thay cho field và options. Toán tử hai giá trị gọi hàm này hai lần, mỗi lần một ô.',
+    },
+    {
       name: '...others',
       type: "ComponentProps<'div'>",
       description: 'Thuộc tính của thẻ div, như className, style, id.',
@@ -103,6 +134,7 @@ const docs: ComponentDocs = {
     'Người dùng cần tự ghép nhiều điều kiện có cả AND lẫn OR.',
     'Danh sách thuộc tính lấy từ cấu hình hoặc API, thay đổi theo thời gian.',
   ],
+  data: dataFormat,
   avoidWhen: [
     'Chỉ lọc theo vài trường cố định: dùng các ô lọc thông thường, nhanh hơn nhiều.',
     'Mọi điều kiện luôn nối bằng AND: dùng một danh sách điều kiện phẳng.',
@@ -113,6 +145,7 @@ const docs: ComponentDocs = {
     'Sau khi thêm, xóa hoặc di chuyển, focus được đặt vào phần tử liên quan thay vì mất về đầu trang.',
     'AND/OR là nhóm radio thật, kèm dòng chữ "Tất cả điều kiện" hoặc "Bất kỳ điều kiện" nên không chỉ phân biệt bằng màu.',
     'Lỗi được gắn với đúng ô qua aria-invalid và aria-describedby.',
+    'Khi tự vẽ ô, gắn id, label và errorId vào component của dự án để giữ liên kết với nhãn và dòng báo lỗi.',
   ],
 };
 
