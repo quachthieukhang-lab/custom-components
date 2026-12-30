@@ -72,9 +72,11 @@ scripts/new-component.mjs        mã nguồn của lệnh `pnpm new`
 
 ## Danh mục component
 
-| Component        | Mục đích                                                                                 | Ghi chú                                                               |
-| ---------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `ThresholdScale` | Thang đo chia đoạn cho chỉ số phần trăm, thể hiện số, vị trí và mức của giá trị hiện tại | Số lượng mức tùy biến qua `bands`; `value={null}` khi chưa có dữ liệu |
+| Component        | Mục đích                                                                                 | Ghi chú                                                                         |
+| ---------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `ThresholdScale` | Thang đo chia đoạn cho chỉ số phần trăm, thể hiện số, vị trí và mức của giá trị hiện tại | Số lượng mức tùy biến qua `bands`; `value={null}` khi chưa có dữ liệu           |
+| `LightBulb`      | Bóng đèn minh họa, sáng lên khi hover                                                    | Sáng theo nút/liên kết chứa nó; truyền `isOn` để tự điều khiển                  |
+| `RuleBuilder`    | Dựng cây điều kiện lọc bằng AND/OR, lồng nhóm trong nhóm                                 | Màu nhóm theo AND/OR; dữ liệu là JSON thuần, khai báo thuộc tính qua `subjects` |
 
 Bổ sung danh mục này khi thêm component mới.
 

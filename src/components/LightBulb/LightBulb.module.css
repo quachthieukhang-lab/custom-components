@@ -1,0 +1,107 @@
+/*
+ * Đổi màu: khai báo --light-bulb-* ở :root hoặc thẻ cha của dự án, không sửa file này.
+ * Chưa khai báo thì dùng mã hex dự phòng.
+ */
+.root {
+  --bulb-outline: var(--light-bulb-outline, #4a5565); /* Neutral/600 */
+  --bulb-glass: var(--light-bulb-glass, #ffffff); /* Neutral/0 */
+  --bulb-glass-on: var(--light-bulb-glass-on, #fff085); /* warning/200 */
+  --bulb-glow: var(--light-bulb-glow, #fdc700); /* warning/400 */
+  --bulb-filament-on: var(--light-bulb-filament-on, #d08700); /* warning/600 */
+
+  --on: 0; /* 0 = tắt, 1 = sáng; mọi lớp sáng bên dưới lấy opacity từ đây */
+  --fade: 400ms; /* tắt chậm hơn bật, như dây tóc nguội dần */
+
+  position: relative; /* mốc cho quầng sáng */
+  display: inline-block;
+  flex-shrink: 0;
+  width: 6rem;
+  height: 6rem;
+  vertical-align: middle;
+}
+
+.root[data-size='sm'] {
+  width: 3rem;
+  height: 3rem;
+}
+
+.root[data-size='lg'] {
+  width: 10rem;
+  height: 10rem;
+}
+
+/* Không truyền isOn: sáng khi hover chính nó, hoặc khi hover/focus nút, liên kết đang chứa nó. */
+.root:not([data-on]):hover,
+:is(a, button):is(:hover, :focus-visible) .root:not([data-on]),
+.root[data-on='true'] {
+  --on: 1;
+  --fade: 160ms;
+}
+
+button:disabled .root:not([data-on]) {
+  --on: 0;
+}
+
+/* Quầng sáng, tâm trùng tâm bầu đèn (28/64) */
+.root::before {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle closest-side at 50% 43.75%, var(--bulb-glow) 30%, transparent);
+  content: '';
+  opacity: calc(var(--on) * 0.5);
+  transition: opacity var(--fade) ease-out;
+  pointer-events: none;
+}
+
+.svg {
+  position: relative; /* nằm trên quầng sáng */
+  display: block;
+  width: 100%;
+  height: 100%;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.glass {
+  fill: var(--bulb-glass);
+}
+
+.glassOn {
+  fill: var(--bulb-glass-on);
+}
+
+.outline {
+  stroke: var(--bulb-outline);
+  stroke-width: 2;
+}
+
+.filament {
+  stroke: var(--bulb-outline);
+  stroke-width: 1.5;
+}
+
+.filamentOn {
+  stroke: var(--bulb-filament-on);
+  stroke-width: 2;
+}
+
+.rays {
+  stroke: var(--bulb-filament-on);
+  stroke-width: 2;
+}
+
+.glassOn,
+.filamentOn,
+.rays {
+  opacity: var(--on);
+  transition: opacity var(--fade) ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root::before,
+  .glassOn,
+  .filamentOn,
+  .rays {
+    transition: none;
+  }
+}
